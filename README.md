@@ -1,4 +1,4 @@
-# StudyHub — Study Material Management System
+# StudyHub — Study Material Management Systemm
 
 A modern, responsive, professional web portal built with **Python, Django, HTML,
 CSS, Bootstrap 5, JavaScript and SQLite**, designed for Diploma Computer Science

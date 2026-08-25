@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block title %}My Favorites | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <h3 class="mb-4 fade-up"><i class="fa-solid fa-heart me-2"></i>My Favorite Materials</h3>
+    <div class="row g-4">
+        {% for fav in favorites %}
+        <div class="col-md-4 fade-up">
+            <div class="glass-card material-card h-100 d-flex flex-column">
+                <span class="badge-type">{{ fav.material.get_material_type_display }}</span>
+                <h5 class="mt-2">{{ fav.material.title }}</h5>
+                <p class="text-muted small mb-3">{{ fav.material.subject }}</p>
+                <div class="mt-auto d-flex gap-2">
+                    <a href="{% url 'materials:material_detail' fav.material.pk %}" class="btn btn-sm btn-outline-primary-glass flex-fill">View</a>
+                    <a href="{% url 'materials:material_download' fav.material.pk %}" class="btn btn-sm btn-primary-glow flex-fill"><i class="fa-solid fa-download"></i></a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">
+            <i class="fa-solid fa-heart-crack fs-1 mb-3 d-block"></i>
+            You haven't favorited any study material yet.
+            <br><a href="{% url 'materials:material_list' %}" class="btn btn-primary-glow mt-3">Browse Materials</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

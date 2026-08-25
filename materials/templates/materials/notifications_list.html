@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}Notifications | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <h3 class="mb-4 fade-up"><i class="fa-solid fa-bell me-2"></i>Notifications</h3>
+
+    <div class="glass-card p-2 fade-up">
+        <ul class="list-group list-group-flush">
+            {% for note in page_obj %}
+            <li class="list-group-item bg-transparent d-flex justify-content-between align-items-start py-3">
+                <div>
+                    <p class="mb-1">{{ note.message }}</p>
+                    <span class="text-muted small">{{ note.created_on|timesince }} ago</span>
+                </div>
+                {% if note.link_material %}
+                <a href="{% url 'materials:material_detail' note.link_material.pk %}" class="btn btn-sm btn-outline-primary-glass">View</a>
+                {% endif %}
+            </li>
+            {% empty %}
+            <li class="list-group-item bg-transparent text-center text-muted py-5">
+                <i class="fa-solid fa-bell-slash fs-1 mb-3 d-block"></i>
+                No notifications yet. New uploads for your semester will show up here.
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    {% include 'materials/_pagination.html' %}
+</section>
+{% endblock %}

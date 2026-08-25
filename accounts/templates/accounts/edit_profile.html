@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Edit Profile | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 fade-up">
+            <div class="glass-card p-4">
+                <h4 class="mb-4"><i class="fa-solid fa-user-pen me-2"></i>Edit Profile</h4>
+                <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">First Name</label>
+                            {{ form.first_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Last Name</label>
+                            {{ form.last_name }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Email</label>
+                            {{ form.email }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Student ID</label>
+                            {{ form.student_id }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Phone</label>
+                            {{ form.phone }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Branch / Department</label>
+                            {{ form.branch }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Semester</label>
+                            {{ form.semester }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Profile Picture</label>
+                            {{ form.profile_picture }}
+                        </div>
+                        <div class="col-12 mb-3">
+                            <label class="form-label">Bio</label>
+                            {{ form.bio }}
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-glow"><i class="fa-solid fa-floppy-disk me-2"></i>Save Changes</button>
+                    <a href="{% url 'accounts:profile' %}" class="btn btn-outline-primary-glass">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

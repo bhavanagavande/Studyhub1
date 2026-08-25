@@ -1,0 +1,190 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4 fade-up">
+        <div>
+            <h3 class="mb-1"><i class="fa-solid fa-chalkboard-user me-2"></i>Admin Dashboard</h3>
+            <p class="text-muted mb-0">Manage subjects, study materials and view platform statistics.</p>
+        </div>
+        <div>
+            <a href="{% url 'materials:material_upload' %}" class="btn btn-primary-glow me-2"><i class="fa-solid fa-upload me-2"></i>Upload Material</a>
+            <a href="{% url 'materials:subject_list' %}" class="btn btn-outline-primary-glass me-2"><i class="fa-solid fa-book me-2"></i>Manage Subjects</a>
+            <a href="{% url 'materials:branch_list' %}" class="btn btn-outline-primary-glass"><i class="fa-solid fa-sitemap me-2"></i>Manage Branches</a>
+        </div>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-md-3">
+            <div class="glass-card stat-card fade-up">
+                <i class="fa-solid fa-user-graduate"></i>
+                <div class="stat-number" data-count="{{ total_students }}">0</div>
+                <div class="stat-label">Total Students</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card stat-card fade-up">
+                <i class="fa-solid fa-book"></i>
+                <div class="stat-number" data-count="{{ total_subjects }}">0</div>
+                <div class="stat-label">Total Subjects</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card stat-card fade-up">
+                <i class="fa-solid fa-file-lines"></i>
+                <div class="stat-number" data-count="{{ total_materials }}">0</div>
+                <div class="stat-label">Study Materials</div>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="glass-card stat-card fade-up">
+                <i class="fa-solid fa-download"></i>
+                <div class="stat-number" data-count="{{ total_downloads }}">0</div>
+                <div class="stat-label">Total Downloads</div>
+            </div>
+        </div>
+    </div>
+
+    {% if unread_messages %}
+    <div class="alert alert-info glass-alert fade-up">
+        <i class="fa-solid fa-envelope me-2"></i>You have {{ unread_messages }} unread contact message(s).
+        <a href="/admin/materials/contactmessage/" class="fw-semibold">View in Admin Panel</a>
+    </div>
+    {% endif %}
+
+    <div class="alert alert-secondary glass-alert fade-up">
+        <i class="fa-solid fa-comment-dots me-2"></i>{{ total_feedback }} feedback submission(s) received so far.
+        <a href="/admin/materials/feedback/" class="fw-semibold">Manage Feedback</a>
+    </div>
+
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="glass-card p-4 fade-up h-100">
+                <h6 class="mb-3"><i class="fa-solid fa-chart-pie me-2"></i>Materials by Type</h6>
+                <canvas id="typeChart" height="220"></canvas>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="glass-card p-4 fade-up h-100">
+                <h6 class="mb-3"><i class="fa-solid fa-chart-column me-2"></i>Materials by Semester</h6>
+                <canvas id="semChart" height="220"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 fade-up">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="mb-0">Recent Uploads</h5>
+        </div>
+        <div class="table-responsive">
+            <table class="table table-glass table-hover align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Subject</th>
+                        <th>Semester</th>
+                        <th>Uploaded By</th>
+                        <th>Uploaded On</th>
+                        <th>Downloads</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for m in recent_uploads %}
+                    <tr>
+                        <td>{{ m.title }}</td>
+                        <td>{{ m.subject }}</td>
+                        <td>{{ m.semester }}</td>
+                        <td>{{ m.uploaded_by.username }}</td>
+                        <td>{{ m.uploaded_on|date:"d M Y" }}</td>
+                        <td>{{ m.download_count }}</td>
+                        <td>
+                            <a href="{% url 'materials:material_detail' m.pk %}" class="btn btn-sm btn-outline-primary-glass">View</a>
+                            <a href="{% url 'materials:material_edit' m.pk %}" class="btn btn-sm btn-outline-primary-glass">Edit</a>
+                            <a href="{% url 'materials:material_delete' m.pk %}" class="btn btn-sm btn-outline-danger">Delete</a>
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr><td colspan="7" class="text-muted text-center py-3">No material uploaded yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 fade-up mt-4">
+        <h6 class="mb-3"><i class="fa-solid fa-file-export me-2"></i>Export Data</h6>
+        <p class="text-muted small mb-3">Download records as CSV files for reporting or backup.</p>
+        <a href="{% url 'materials:export_subjects_csv' %}" class="btn btn-outline-primary-glass me-2 mb-2">
+            <i class="fa-solid fa-download me-2"></i>Export Subjects
+        </a>
+        <a href="{% url 'materials:export_materials_csv' %}" class="btn btn-outline-primary-glass me-2 mb-2">
+            <i class="fa-solid fa-download me-2"></i>Export Materials
+        </a>
+        <a href="{% url 'materials:export_students_csv' %}" class="btn btn-outline-primary-glass mb-2">
+            <i class="fa-solid fa-download me-2"></i>Export Students
+        </a>
+    </div>
+
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script>
+    (function () {
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,23,42,0.06)';
+        const textColor = isDark ? '#97a3bd' : '#64748b';
+        Chart.defaults.color = textColor;
+        Chart.defaults.font.family = "'Poppins', 'Segoe UI', Arial, sans-serif";
+
+        const typeCtx = document.getElementById('typeChart');
+        if (typeCtx) {
+            new Chart(typeCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: {{ chart_type_labels|safe }},
+                    datasets: [{
+                        data: {{ chart_type_data|safe }},
+                        backgroundColor: ['#2563eb', '#38bdf8', '#60a5fa', '#818cf8', '#34d399', '#f59e0b'],
+                        borderWidth: 0,
+                        hoverOffset: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { position: 'bottom', labels: { padding: 14 } } },
+                    cutout: '62%'
+                }
+            });
+        }
+
+        const semCtx = document.getElementById('semChart');
+        if (semCtx) {
+            new Chart(semCtx, {
+                type: 'bar',
+                data: {
+                    labels: {{ chart_sem_labels|safe }},
+                    datasets: [{
+                        label: 'Materials',
+                        data: {{ chart_sem_data|safe }},
+                        backgroundColor: '#2563eb',
+                        borderRadius: 8,
+                        maxBarThickness: 42
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 }, grid: { color: gridColor } },
+                        x: { grid: { display: false } }
+                    }
+                }
+            });
+        }
+    })();
+</script>
+{% endblock %}

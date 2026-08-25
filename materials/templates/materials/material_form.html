@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit{% else %}Upload{% endif %} Material | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-7 fade-up">
+            <div class="glass-card p-4">
+                <h4 class="mb-4">
+                    <i class="fa-solid fa-cloud-arrow-up me-2"></i>
+                    {% if editing %}Edit Study Material{% else %}Upload Study Material{% endif %}
+                </h4>
+                <form method="post" enctype="multipart/form-data" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    {% for field in form %}
+                    <div class="mb-3">
+                        <label class="form-label">{{ field.label }}</label>
+                        {{ field }}
+                        {% if field.name == 'file' %}
+                        <div class="form-text">Allowed: PDF, DOC, DOCX, PPT, PPTX, ZIP, TXT — max 20 MB.</div>
+                        {% endif %}
+                        {% for error in field.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    {% endfor %}
+                    <button type="submit" class="btn btn-primary-glow">
+                        {% if editing %}Save Changes{% else %}Upload{% endif %}
+                    </button>
+                    <a href="{% url 'materials:admin_dashboard' %}" class="btn btn-outline-primary-glass">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

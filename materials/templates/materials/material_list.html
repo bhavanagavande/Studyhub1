@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+{% block title %}Browse Materials | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <div class="text-center mb-4 fade-up">
+        <span class="section-badge">Study Material</span>
+        <h2 class="section-title">Browse & Search Materials</h2>
+        <p class="section-sub">Find notes, question papers, presentations and more.</p>
+    </div>
+
+    <form method="get" class="glass-card p-3 mb-4 fade-up">
+        <div class="row g-2">
+            <div class="col-md-5">{{ form.q }}</div>
+            <div class="col-md-2">{{ form.branch }}</div>
+            <div class="col-md-2">{{ form.subject }}</div>
+            <div class="col-md-2">{{ form.semester }}</div>
+            <div class="col-md-1"><button type="submit" class="btn btn-primary-glow w-100"><i class="fa-solid fa-magnifying-glass"></i></button></div>
+        </div>
+    </form>
+
+    <div class="row g-4">
+        {% for m in page_obj %}
+        <div class="col-md-4 fade-up">
+            <div class="glass-card material-card h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-start">
+                    <span class="badge-type">{{ m.get_material_type_display }}</span>
+                    {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'materials:toggle_favorite' m.pk %}">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                        <button type="submit" class="favorite-btn {% if m.pk in favorite_ids %}active{% endif %}">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <h5 class="mt-2">{{ m.title }}</h5>
+                <p class="text-muted small mb-1"><i class="fa-solid fa-book me-1"></i>{{ m.subject }}</p>
+                <p class="text-muted small mb-3"><i class="fa-solid fa-layer-group me-1"></i>Semester {{ m.semester }}</p>
+                <div class="mt-auto d-flex gap-2">
+                    <a href="{% url 'materials:material_detail' m.pk %}" class="btn btn-sm btn-outline-primary-glass flex-fill">View</a>
+                    <a href="{% url 'materials:material_download' m.pk %}" class="btn btn-sm btn-primary-glow flex-fill"><i class="fa-solid fa-download"></i></a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12 text-center text-muted py-5">
+            <i class="fa-solid fa-folder-open fs-1 mb-3 d-block"></i>
+            No study material matches your search.
+        </div>
+        {% endfor %}
+    </div>
+
+    {% include 'materials/_pagination.html' %}
+</section>
+{% endblock %}

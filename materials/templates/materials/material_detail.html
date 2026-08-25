@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+{% block title %}{{ material.title }} | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8 fade-up">
+            <div class="glass-card p-4">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <span class="badge-type">{{ material.get_material_type_display }}</span>
+                    {% if user.is_authenticated %}
+                    <form method="post" action="{% url 'materials:toggle_favorite' material.pk %}">
+                        {% csrf_token %}
+                        <button type="submit" class="favorite-btn {% if is_favorite %}active{% endif %}">
+                            <i class="fa-solid fa-heart"></i>
+                        </button>
+                    </form>
+                    {% endif %}
+                </div>
+                <h3>{{ material.title }}</h3>
+                <p class="text-muted mb-3">
+                    <i class="fa-solid fa-book me-1"></i>{{ material.subject }} &nbsp;|&nbsp;
+                    <i class="fa-solid fa-layer-group me-1"></i>Semester {{ material.semester }}
+                </p>
+                <p>{{ material.description|default:"No description provided." }}</p>
+                <hr>
+                <div class="row small text-muted mb-3">
+                    <div class="col-sm-6 mb-2"><strong>Uploaded by:</strong> {{ material.uploaded_by.username }}</div>
+                    <div class="col-sm-6 mb-2"><strong>Uploaded on:</strong> {{ material.uploaded_on|date:"d M Y, h:i A" }}</div>
+                    <div class="col-sm-6 mb-2"><strong>File type:</strong> .{{ material.extension }}</div>
+                    <div class="col-sm-6 mb-2"><strong>File size:</strong> {{ material.file_size_kb }} KB</div>
+                    <div class="col-sm-6 mb-2"><strong>Downloads:</strong> {{ material.download_count }}</div>
+                </div>
+
+                <div class="d-flex gap-2 flex-wrap mb-4">
+                    <a href="{% url 'materials:material_download' material.pk %}" class="btn btn-primary-glow">
+                        <i class="fa-solid fa-download me-2"></i>Download
+                    </a>
+                    {% if material.is_previewable %}
+                    <a href="{{ material.file.url }}" target="_blank" class="btn btn-outline-primary-glass">
+                        <i class="fa-solid fa-eye me-2"></i>Preview
+                    </a>
+                    {% endif %}
+                    <a href="{% url 'materials:material_list' %}" class="btn btn-outline-primary-glass">Back to Browse</a>
+                </div>
+
+                {% if material.is_previewable %}
+                <div class="ratio ratio-4x3">
+                    <embed src="{{ material.file.url }}" type="application/pdf">
+                </div>
+                {% else %}
+                <p class="text-muted small"><i class="fa-solid fa-circle-info me-1"></i>Preview is only available for PDF files. Please download this file to view it.</p>
+                {% endif %}
+            </div>
+
+            <div class="glass-card p-4 mt-4 fade-up">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+                    <div><span class="section-badge">Community</span><h4 class="mb-0">Student Reviews</h4></div>
+                    {% if avg_rating %}<div class="rating-summary"><strong>{{ avg_rating }}</strong><span>★</span><small>{{ review_count }} review{{ review_count|pluralize }}</small></div>{% endif %}
+                </div>
+                {% if user.is_authenticated %}
+                <form method="post" action="{% url 'materials:material_review' material.pk %}" class="mb-4">
+                    {% csrf_token %}
+                    <div class="row g-3 align-items-end">
+                        <div class="col-md-3">{{ review_form.rating.label_tag }}{{ review_form.rating }}</div>
+                        <div class="col-md-7">{{ review_form.comment.label_tag }}{{ review_form.comment }}</div>
+                        <div class="col-md-2"><button class="btn btn-primary-glow w-100" type="submit">Save Review</button></div>
+                    </div>
+                </form>
+                {% else %}
+                <div class="glass-alert p-3 mb-4">Login to rate and review this material.</div>
+                {% endif %}
+                <div class="row g-3">
+                {% for review in reviews %}
+                    <div class="col-md-6"><div class="review-card p-3 h-100"><div class="d-flex justify-content-between"><strong>{{ review.student.get_full_name|default:review.student.username }}</strong><span class="text-warning">{{ review.rating }} ★</span></div>{% if review.comment %}<p class="small text-muted mb-0 mt-2">{{ review.comment }}</p>{% endif %}<small class="text-muted d-block mt-2">{{ review.updated_on|date:"d M Y" }}</small></div></div>
+                {% empty %}
+                    <div class="col-12 text-muted">Be the first student to review this material.</div>
+                {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

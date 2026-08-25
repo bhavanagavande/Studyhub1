@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Delete Subject | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 fade-up">
+            <div class="glass-card p-4 text-center">
+                <h5 class="text-danger mb-3"><i class="fa-solid fa-triangle-exclamation me-2"></i>Confirm Delete</h5>
+                <p>Are you sure you want to delete <strong>{{ subject }}</strong>? This will also delete all
+                    <strong>{{ subject.material_count }}</strong> study material(s) linked to it. This action cannot be undone.</p>
+                <form method="post">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger me-2">Yes, Delete</button>
+                    <a href="{% url 'materials:subject_list' %}" class="btn btn-outline-primary-glass">Cancel</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

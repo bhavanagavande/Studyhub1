@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}FAQ | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+    <div class="text-center mb-4 fade-up">
+        <span class="section-badge">Help Center</span>
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about using StudyHub.</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="accordion fade-up" id="faqAccordion">
+                {% for question, answer in faqs %}
+                <div class="glass-card mb-3 overflow-hidden">
+                    <h2 class="accordion-header">
+                        <button class="accordion-button {% if not forloop.first %}collapsed{% endif %}" type="button"
+                                data-bs-toggle="collapse" data-bs-target="#faq{{ forloop.counter }}">
+                            {{ question }}
+                        </button>
+                    </h2>
+                    <div id="faq{{ forloop.counter }}" class="accordion-collapse collapse {% if forloop.first %}show{% endif %}"
+                         data-bs-parent="#faqAccordion">
+                        <div class="accordion-body text-muted">{{ answer }}</div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <div class="glass-card p-4 text-center mt-4 fade-up">
+                <p class="mb-3">Still have a question?</p>
+                <a href="{% url 'materials:contact' %}" class="btn btn-primary-glow me-2"><i class="fa-solid fa-envelope me-2"></i>Contact Us</a>
+                <a href="{% url 'materials:feedback' %}" class="btn btn-outline-primary-glass"><i class="fa-solid fa-comment-dots me-2"></i>Give Feedback</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

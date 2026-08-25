@@ -1,0 +1,9 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit Task{% else %}Add Study Task{% endif %} | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4"><div class="row justify-content-center"><div class="col-lg-7">
+<div class="glass-card p-4 p-md-5">
+<span class="section-badge">Study Planner</span><h2 class="mb-4">{% if editing %}Edit Study Task{% else %}Add Study Task{% endif %}</h2>
+<form method="post" novalidate>{% csrf_token %}{{ form.as_p }}<div class="d-flex gap-2 mt-4"><button class="btn btn-primary-glow" type="submit"><i class="fa-solid fa-check me-2"></i>{% if editing %}Save Changes{% else %}Add Task{% endif %}</button><a href="{% url 'materials:planner' %}" class="btn btn-outline-primary-glass">Cancel</a></div></form>
+</div></div></div></section>
+{% endblock %}

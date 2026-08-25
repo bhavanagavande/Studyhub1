@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+{% block title %}Register | StudyHub{% endblock %}
+{% block content %}
+<div class="auth-wrapper">
+    <div class="glass-card auth-card wide fade-up">
+        <div class="text-center mb-4">
+            <div class="auth-icon-circle"><i class="fa-solid fa-user-plus"></i></div>
+            <h3>Create Your Student Account</h3>
+            <p class="text-muted">Join StudyHub to access all your study material</p>
+        </div>
+        <form method="post" class="needs-validation" novalidate>
+            {% csrf_token %}
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">First Name</label>
+                    {{ form.first_name }}
+                    {% for error in form.first_name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Last Name</label>
+                    {{ form.last_name }}
+                    {% for error in form.last_name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Username</label>
+                    {{ form.username }}
+                    {% for error in form.username.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Email</label>
+                    {{ form.email }}
+                    {% for error in form.email.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Student ID / Roll No.</label>
+                    {{ form.student_id }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Phone</label>
+                    {{ form.phone }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Branch / Department</label>
+                    {{ form.branch }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Semester</label>
+                    {{ form.semester }}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Password</label>
+                    {{ form.password1 }}
+                    {% for error in form.password1.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    {{ form.password2 }}
+                    {% for error in form.password2.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary-glow w-100 py-2 mt-2">Create Account</button>
+        </form>
+        <p class="text-center mt-4 mb-0">Already have an account? <a href="{% url 'accounts:login' %}" class="fw-semibold text-primary">Login here</a></p>
+    </div>
+</div>
+{% endblock %}

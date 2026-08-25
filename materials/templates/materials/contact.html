@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Contact | StudyHub{% endblock %}
+{% block content %}
+
+<section class="container py-5 mt-4">
+    <div class="text-center mb-5 fade-up">
+        <span class="section-badge">Get In Touch</span>
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-sub">Have a question, suggestion, or issue? Send us a message.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <h5 class="mb-4">Contact Information</h5>
+                <p class="mb-3"><i class="fa-solid fa-location-dot text-primary me-2"></i>
+                    Diploma Computer Engineering Department<br>Government Polytechnic, Jalamb Road, In Front of ITI, Khamgaon - 444303, Maharashtra</p>
+                <p class="mb-3"><i class="fa-solid fa-phone text-primary me-2"></i> +91 00000 00000</p>
+                <p class="mb-3"><i class="fa-solid fa-envelope text-primary me-2"></i> support@studyhub.local</p>
+                <p class="mb-0"><i class="fa-solid fa-clock text-primary me-2"></i> Mon - Sat, 9:00 AM - 5:00 PM</p>
+            </div>
+        </div>
+
+        <div class="col-lg-8 fade-up">
+            <div class="glass-card p-4">
+                <h5 class="mb-4">Send us a Message</h5>
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {% for error in form.name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% for error in form.email.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.subject.label }}</label>
+                        {{ form.subject }}
+                        {% for error in form.subject.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.message.label }}</label>
+                        {{ form.message }}
+                        {% for error in form.message.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary-glow"><i class="fa-solid fa-paper-plane me-2"></i>Send Message</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="mt-5 fade-up">
+        <div class="map-frame">
+            <iframe
+                src="https://www.google.com/maps?q=Government+Polytechnic+Khamgaon,+Jalamb+Road,+In+Front+of+ITI,+Khamgaon,+Maharashtra+444303&output=embed"
+                width="100%" height="350" style="border:0;" loading="lazy">
+            </iframe>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

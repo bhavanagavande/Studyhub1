@@ -1,0 +1,206 @@
+{% extends 'base.html' %}
+{% block title %}Home | StudyHub - Study Material Management System{% endblock %}
+{% block content %}
+
+<!-- ============ HERO ============ -->
+<section class="hero-section">
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-6 fade-up">
+                <span class="section-badge">Diploma Computer Science</span>
+                <h1 class="hero-title">Your one-stop <span class="highlight">Study Material</span> hub</h1>
+                <p class="hero-sub">Access notes, presentations, question papers, syllabus and assignments —
+                    organized by subject and semester. Upload, search, download and never lose track
+                    of your study material again.</p>
+                <div class="d-flex gap-3 flex-wrap">
+                    {% if not user.is_authenticated %}
+                    <a href="{% url 'accounts:register' %}" class="btn btn-primary-glow btn-lg">
+                        <i class="fa-solid fa-user-plus me-2"></i>Get Started
+                    </a>
+                    <a href="{% url 'materials:material_list' %}" class="btn btn-outline-primary-glow btn-lg">
+                        <i class="fa-solid fa-book-open me-2"></i>Browse Materials
+                    </a>
+                    {% else %}
+                    <a href="{% url 'materials:dashboard' %}" class="btn btn-primary-glow btn-lg">
+                        <i class="fa-solid fa-gauge me-2"></i>Go to Dashboard
+                    </a>
+                    {% endif %}
+                </div>
+                <div class="scroll-cue d-none d-lg-flex">
+                    <div class="dot"></div>
+                    <span>Scroll to explore</span>
+                </div>
+            </div>
+            <div class="col-lg-6 text-center fade-up">
+                <svg class="hero-illustration" viewBox="0 0 500 400" xmlns="http://www.w3.org/2000/svg" width="480">
+                    <ellipse cx="250" cy="370" rx="170" ry="18" fill="#2563eb" opacity="0.08"/>
+                    <rect x="90" y="90" width="320" height="220" rx="16" fill="#ffffff" stroke="#2563eb" stroke-width="3"/>
+                    <rect x="90" y="90" width="320" height="40" rx="16" fill="#2563eb"/>
+                    <circle cx="112" cy="110" r="5" fill="#fff"/>
+                    <circle cx="130" cy="110" r="5" fill="#fff"/>
+                    <circle cx="148" cy="110" r="5" fill="#fff"/>
+                    <rect x="115" y="150" width="120" height="14" rx="4" fill="#dbeafe"/>
+                    <rect x="115" y="175" width="180" height="10" rx="4" fill="#e5edff"/>
+                    <rect x="115" y="195" width="160" height="10" rx="4" fill="#e5edff"/>
+                    <rect x="115" y="215" width="190" height="10" rx="4" fill="#e5edff"/>
+                    <rect x="260" y="150" width="130" height="90" rx="10" fill="#38bdf8" opacity="0.15"/>
+                    <path d="M270 210 L295 180 L315 200 L340 165 L380 195" stroke="#2563eb" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="270" cy="210" r="5" fill="#2563eb"/>
+                    <circle cx="295" cy="180" r="5" fill="#2563eb"/>
+                    <circle cx="315" cy="200" r="5" fill="#2563eb"/>
+                    <circle cx="340" cy="165" r="5" fill="#2563eb"/>
+                    <circle cx="380" cy="195" r="5" fill="#2563eb"/>
+                    <rect x="115" y="255" width="80" height="30" rx="15" fill="#2563eb"/>
+                    <text x="127" y="275" fill="#fff" font-size="12" font-family="Poppins, Arial" font-weight="600">Notes</text>
+                    <circle cx="70" cy="60" r="26" fill="#38bdf8" opacity="0.25"/>
+                    <circle cx="430" cy="320" r="34" fill="#2563eb" opacity="0.15"/>
+                    <path d="M55 60 h30 M70 45 v30" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ STATS ============ -->
+<section class="container mb-5">
+    <div class="glass-card p-4 fade-up">
+        <div class="row">
+            <div class="col-6 col-md-3 stat-card">
+                <i class="fa-solid fa-user-graduate"></i>
+                <div class="stat-number" data-count="{{ total_students }}">0</div>
+                <div class="stat-label">Students</div>
+            </div>
+            <div class="col-6 col-md-3 stat-card">
+                <i class="fa-solid fa-book"></i>
+                <div class="stat-number" data-count="{{ total_subjects }}">0</div>
+                <div class="stat-label">Subjects</div>
+            </div>
+            <div class="col-6 col-md-3 stat-card">
+                <i class="fa-solid fa-file-lines"></i>
+                <div class="stat-number" data-count="{{ total_materials }}">0</div>
+                <div class="stat-label">Study Materials</div>
+            </div>
+            <div class="col-6 col-md-3 stat-card">
+                <i class="fa-solid fa-download"></i>
+                <div class="stat-number" data-count="{{ total_downloads }}">0</div>
+                <div class="stat-label">Downloads</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ FEATURES ============ -->
+<section id="features" class="container mb-5 py-4">
+    <div class="text-center">
+        <span class="section-badge">Why StudyHub</span>
+        <h2 class="section-title">Everything you need in one place</h2>
+        <p class="section-sub">Built specifically for Diploma Computer Science students and faculty.</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-cloud-arrow-up"></i></div>
+                <h5>Easy Upload</h5>
+                <p class="text-muted mb-0">Faculty can upload PDFs, DOCX, PPTs, ZIPs and notes in seconds with full validation.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-magnifying-glass"></i></div>
+                <h5>Smart Search & Filter</h5>
+                <p class="text-muted mb-0">Find material instantly by title, subject, or filter by semester in one click.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-download"></i></div>
+                <h5>One-click Download</h5>
+                <p class="text-muted mb-0">Download or preview material instantly, with automatic download-history tracking.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-heart"></i></div>
+                <h5>Favorites</h5>
+                <p class="text-muted mb-0">Bookmark important material so you can find it again in one click from your dashboard.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-shield-halved"></i></div>
+                <h5>Secure Authentication</h5>
+                <p class="text-muted mb-0">Registration, login, password reset and change — all with proper validation.</p>
+            </div>
+        </div>
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-mobile-screen"></i></div>
+                <h5>Fully Responsive</h5>
+                <p class="text-muted mb-0">A clean, modern interface that works beautifully on mobile, tablet and desktop.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ RECENT MATERIALS ============ -->
+{% if recent_materials %}
+<section class="container mb-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="mb-0">Recently Added Materials</h3>
+        <a href="{% url 'materials:material_list' %}" class="btn btn-outline-primary-glass btn-sm">View All</a>
+    </div>
+    <div class="row g-4">
+        {% for m in recent_materials %}
+        <div class="col-md-4 fade-up">
+            <div class="glass-card material-card h-100">
+                <span class="badge-type">{{ m.get_material_type_display }}</span>
+                <h5 class="mt-3">{{ m.title }}</h5>
+                <p class="text-muted small mb-3">{{ m.subject }}</p>
+                <a href="{% url 'materials:material_detail' m.pk %}" class="btn btn-outline-primary-glass btn-sm">View Details</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ TESTIMONIALS ============ -->
+{% if testimonials %}
+<section class="container mb-5">
+    <div class="text-center mb-4">
+        <span class="section-badge">Student Voices</span>
+        <h2 class="section-title">What Students Say</h2>
+        <p class="section-sub">Real feedback from students using StudyHub.</p>
+    </div>
+    <div class="row g-4">
+        {% for fb in testimonials %}
+        <div class="col-md-4 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="mb-2 text-warning">
+                    {% for i in "12345" %}
+                        <i class="fa-solid fa-star{% if forloop.counter > fb.rating %} text-muted opacity-25{% endif %}"></i>
+                    {% endfor %}
+                </div>
+                <p class="text-muted mb-3">"{{ fb.message }}"</p>
+                <p class="mb-0 fw-semibold">— {{ fb.name }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ CTA ============ -->
+{% if not user.is_authenticated %}
+<section class="container mb-5">
+    <div class="glass-card p-5 text-center fade-up" style="background: linear-gradient(135deg, rgba(37,99,235,0.9), rgba(56,189,248,0.85)); color:#fff;">
+        <h2 class="mb-3">Ready to organize your study life?</h2>
+        <p class="mb-4">Create your free student account and get instant access to all study material.</p>
+        <a href="{% url 'accounts:register' %}" class="btn btn-light btn-lg fw-semibold">Create Free Account</a>
+    </div>
+</section>
+{% endif %}
+
+{% endblock %}

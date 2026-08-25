@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% block title %}About | StudyHub{% endblock %}
+{% block content %}
+
+<section class="container py-5 mt-4">
+    <div class="text-center mb-5 fade-up">
+        <span class="section-badge">About The Project</span>
+        <h2 class="section-title">Study Material Management System</h2>
+        <p class="section-sub mx-auto" style="max-width:700px;">
+            A centralized web portal built for Diploma Computer Science students to access,
+            share and manage academic study material efficiently.
+        </p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-6 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-bullseye"></i></div>
+                <h5>Objective</h5>
+                <p class="text-muted mb-0">
+                    To provide a single, organized digital space where study material —
+                    notes, presentations, question papers, syllabus and assignments —
+                    can be uploaded, categorized by subject/semester, searched, and
+                    downloaded easily by students, replacing scattered WhatsApp groups
+                    and pen-drives.
+                </p>
+            </div>
+        </div>
+        <div class="col-lg-6 fade-up">
+            <div class="glass-card p-4 h-100">
+                <div class="feature-icon-wrap"><i class="fa-solid fa-star"></i></div>
+                <h5>Benefits</h5>
+                <ul class="text-muted mb-0 ps-3">
+                    <li>Saves time searching for the right notes before exams</li>
+                    <li>Keeps material organized by subject and semester</li>
+                    <li>Tracks download history and lets students bookmark favorites</li>
+                    <li>Gives faculty/admins a simple dashboard to manage content</li>
+                    <li>Accessible from any device — desktop, tablet, or phone</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 mb-5 fade-up">
+        <h5 class="mb-4 text-center"><i class="fa-solid fa-layer-group me-2"></i>Technology Used</h5>
+        <div class="row text-center g-3">
+            <div class="col-6 col-md-2">
+                <i class="fa-brands fa-python fs-2 text-primary"></i>
+                <p class="small mt-2 mb-0">Python</p>
+            </div>
+            <div class="col-6 col-md-2">
+                <i class="fa-solid fa-cubes fs-2 text-primary"></i>
+                <p class="small mt-2 mb-0">Django</p>
+            </div>
+            <div class="col-6 col-md-2">
+                <i class="fa-brands fa-html5 fs-2 text-primary"></i>
+                <p class="small mt-2 mb-0">HTML5</p>
+            </div>
+            <div class="col-6 col-md-2">
+                <i class="fa-brands fa-css3-alt fs-2 text-primary"></i>
+                <p class="small mt-2 mb-0">CSS3</p>
+            </div>
+            <div class="col-6 col-md-2">
+                <i class="fa-brands fa-bootstrap fs-2 text-primary"></i>
+                <p class="small mt-2 mb-0">Bootstrap 5</p>
+            </div>
+            <div class="col-6 col-md-2">
+                <i class="fa-solid fa-database fs-2 text-primary"></i>
+                <p class="small mt-2 mb-0">SQLite</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card p-4 fade-up">
+        <h5 class="mb-3"><i class="fa-solid fa-graduation-cap me-2"></i>Project Information</h5>
+        <p class="text-muted mb-0">
+            This project was developed as a Diploma Computer Science mini/major project,
+            demonstrating full-stack web development skills including database design,
+            authentication, file handling, search & filter systems, and responsive UI/UX design.
+        </p>
+    </div>
+</section>
+
+{% endblock %}

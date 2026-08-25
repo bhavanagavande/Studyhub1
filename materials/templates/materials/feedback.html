@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+{% block title %}Feedback | StudyHub{% endblock %}
+{% block content %}
+
+<section class="container py-5 mt-4">
+    <div class="text-center mb-5 fade-up">
+        <span class="section-badge">We'd Love to Hear From You</span>
+        <h2 class="section-title">Share Your Feedback</h2>
+        <p class="section-sub">Tell us what you think, suggest new materials, or share your experience.</p>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-6 fade-up">
+            <div class="glass-card p-4">
+                <h5 class="mb-4"><i class="fa-solid fa-comment-dots me-2"></i>Submit Feedback</h5>
+                <form method="post" class="needs-validation" novalidate>
+                    {% csrf_token %}
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.name.label }}</label>
+                            {{ form.name }}
+                            {% for error in form.name.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">{{ form.email.label }}</label>
+                            {{ form.email }}
+                            {% for error in form.email.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Rating</label>
+                        {{ form.rating }}
+                        {% for error in form.rating.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">{{ form.message.label }}</label>
+                        {{ form.message }}
+                        {% for error in form.message.errors %}<div class="text-danger small">{{ error }}</div>{% endfor %}
+                    </div>
+                    <button type="submit" class="btn btn-primary-glow"><i class="fa-solid fa-paper-plane me-2"></i>Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-6 fade-up">
+            <h5 class="mb-4"><i class="fa-solid fa-star me-2"></i>What Students Say</h5>
+            {% for fb in recent_feedback %}
+            <div class="glass-card p-3 mb-3">
+                <div class="mb-1 text-warning">
+                    {% for i in "12345" %}
+                        <i class="fa-solid fa-star{% if forloop.counter > fb.rating %} text-muted opacity-25{% endif %}"></i>
+                    {% endfor %}
+                </div>
+                <p class="mb-1">"{{ fb.message }}"</p>
+                <p class="text-muted small mb-0">— {{ fb.name }}</p>
+            </div>
+            {% empty %}
+            <div class="glass-card p-4 text-center text-muted">Be the first to share your feedback!</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+{% endblock %}

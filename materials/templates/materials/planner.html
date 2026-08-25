@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}Study Planner | StudyHub{% endblock %}
+{% block content %}
+<section class="container py-5 mt-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div><span class="section-badge">Productivity</span><h2 class="section-title mb-1">My Study Planner</h2><p class="section-sub mb-0">Plan tasks, track progress and stay ahead of exams.</p></div>
+    <a href="{% url 'materials:task_add' %}" class="btn btn-primary-glow"><i class="fa-solid fa-plus me-2"></i>Add Study Task</a>
+  </div>
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="glass-card p-3 planner-stat"><i class="fa-solid fa-hourglass-half"></i><div><strong>{{ pending }}</strong><small>Pending</small></div></div></div>
+    <div class="col-md-4"><div class="glass-card p-3 planner-stat"><i class="fa-solid fa-circle-check"></i><div><strong>{{ completed }}</strong><small>Completed</small></div></div></div>
+    <div class="col-md-4"><div class="glass-card p-3 planner-stat"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>{{ overdue }}</strong><small>Overdue</small></div></div></div>
+  </div>
+  <div class="d-flex gap-2 flex-wrap mb-4">
+    <a class="btn btn-sm {% if not current_status %}btn-primary-glow{% else %}btn-outline-primary-glass{% endif %}" href="{% url 'materials:planner' %}">All</a>
+    <a class="btn btn-sm {% if current_status == 'pending' %}btn-primary-glow{% else %}btn-outline-primary-glass{% endif %}" href="?status=pending">Pending</a>
+    <a class="btn btn-sm {% if current_status == 'in_progress' %}btn-primary-glow{% else %}btn-outline-primary-glass{% endif %}" href="?status=in_progress">In Progress</a>
+    <a class="btn btn-sm {% if current_status == 'completed' %}btn-primary-glow{% else %}btn-outline-primary-glass{% endif %}" href="?status=completed">Completed</a>
+  </div>
+  <div class="row g-4">
+  {% for task in tasks %}
+    <div class="col-lg-6">
+      <div class="glass-card p-4 h-100 {% if task.is_overdue %}task-overdue{% endif %}">
+        <div class="d-flex justify-content-between gap-3">
+          <div><span class="badge-type">{{ task.get_priority_display }} priority</span><h5 class="mt-2 mb-1">{{ task.title }}</h5>
+          <p class="small text-muted mb-0"><i class="fa-solid fa-book me-1"></i>{{ task.subject|default:"General Study" }}</p></div>
+          <span class="priority-dot priority-{{ task.priority }}"></span>
+        </div>
+        <div class="small text-muted mt-3"><i class="fa-regular fa-calendar me-1"></i>{% if task.due_date %}Due {{ task.due_date|date:"d M Y" }}{% else %}No due date{% endif %}</div>
+        {% if task.notes %}<p class="small mt-3 mb-0">{{ task.notes|truncatechars:180 }}</p>{% endif %}
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <span class="status-pill status-{{ task.status }}">{{ task.get_status_display }}</span>
+          <div class="d-flex gap-2">
+            <form method="post" action="{% url 'materials:task_toggle' task.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{% url 'materials:planner' %}"><button class="btn btn-sm btn-outline-primary-glass">{% if task.status == 'completed' %}Reopen{% else %}Mark Done{% endif %}</button></form>
+            <a class="btn btn-sm btn-outline-primary-glass" href="{% url 'materials:task_edit' task.pk %}"><i class="fa-solid fa-pen"></i></a>
+            <a class="btn btn-sm btn-outline-danger" href="{% url 'materials:task_delete' task.pk %}"><i class="fa-solid fa-trash"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% empty %}
+    <div class="col-12"><div class="glass-card p-5 text-center"><i class="fa-solid fa-calendar-plus fs-1 text-primary mb-3"></i><h4>Your planner is empty</h4><p class="text-muted">Create tasks for assignments, revision and exam preparation.</p><a href="{% url 'materials:task_add' %}" class="btn btn-primary-glow">Create First Task</a></div></div>
+  {% endfor %}
+  </div>
+</section>
+{% endblock %}
